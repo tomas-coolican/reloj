@@ -5,14 +5,31 @@ const $date = document.querySelector(".date>h2");
 
 const $btnTheme = document.querySelector(".theme");
 
-function cambiarTema(e) {
+const themeLS = localStorage.getItem("watch-theme");
+const data = JSON.parse(themeLS);
+
+if (data?.theme == "dark") {
+    document.body.classList.add("dark");
+    $btnTheme.textContent = "Light Mode";
+}
+
+function cambiarTema() {
     const body = document.body;
     body.classList.toggle("dark");
+    const date = new Date().toLocaleDateString();
+    const data = { theme: "light", date};
+
     if (body.classList.contains("dark")) {
-        e.target.textContent = "Light Mode";
+        $btnTheme.textContent = "Light Mode";
+        data.theme = "dark";
     } else {
-        e.target.textContent = "Dark Mode";
+        $btnTheme.textContent = "Dark Mode";
+        
+        const data = { theme: "light", date};
     }
+
+    const datajson = JSON.stringify(data);
+    localStorage.setItem("watch-theme", datajson);
 }
 
 
@@ -51,7 +68,7 @@ function setDate() {
     const mes = fecha.getMonth();
     const año = fecha.getFullYear();
 
-    const aMostrar = `${dia[dias]}, ${diaNumero} de ${mes[meses]} de ${año}`;
+    const aMostrar = `${dias[dia]}, ${diaNumero} de ${meses[mes]} de ${año}`;
   // template string
     $date.textContent = aMostrar;
 
