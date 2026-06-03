@@ -84,3 +84,10 @@ function setDate() {
 }
 
 setInterval(setDate, 0);
+
+
+
+// Parentescos - Nociones e introducción
+
+const $section = document.querySelector(".date");
+console.log($section.firstElementChild);
